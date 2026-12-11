@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Recursos de Empleo en Zaragoza</title>
+
+  <!-- Google Fonts: Inter para idiomas latinos y Noto Sans Arabic para árabe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            arabic: ['Noto Sans Arabic', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Tipografía dinámica según idioma activo */
+    html[lang="ar"] body {
+      font-family: 'Noto Sans Arabic', 'Tahoma', 'Arial', sans-serif;
+    }
+    html:not([lang="ar"]) body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Transiciones suaves para interacción */
+    .smooth-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .smooth-card:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Estilo sutil para scrollbars en tablas responsivas */
+    .table-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900 min-h-screen flex flex-col">
+
+  <!-- Cabecera superior con selector de idioma interactivo -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-brand-900 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <!-- Icono maletín / empleo -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2ZM10 5h4v2h-4V5Z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p id="header-badge" class="text-xs font-semibold uppercase tracking-wider text-brand-700 truncate">
+            Zaragoza · Aragón
+          </p>
+          <h1 id="main-title" class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">
+            Guía de Recursos de Empleo en Zaragoza
+          </h1>
+        </div>
+      </div>
+
+      <!-- Selector de Idioma: ES | FR | EN | AR -->
+      <nav aria-label="Language selector" class="flex items-center self-start sm:self-auto bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
+        <button type="button" data-lang="es" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-brand-900 text-white shadow-xs">
+          ES
+        </button>
+        <button type="button" data-lang="fr" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-700 hover:bg-white hover:text-slate-900">
+          FR
+        </button>
+        <button type="button" data-lang="en" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-700 hover:bg-white hover:text-slate-900">
+          EN
+        </button>
+        <button type="button" data-lang="ar" class="lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-700 hover:bg-white hover:text-slate-900">
+          AR
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Hero / Introducción -->
+    <section class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+      <div class="max-w-3xl space-y-3">
+        <span id="hero-tag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-blue-50 border border-white/20">
+          Acceso directo y actualizado
+        </span>
+        <h2 id="hero-heading" class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Guía de Recursos de Empleo en Zaragoza
+        </h2>
+        <p id="hero-subtitle" class="text-base sm:text-lg font-medium text-blue-100">
+          Herramientas y accesos directos para la búsqueda activa de empleo
+        </p>
+        <p id="intro-text" class="text-sm sm:text-base text-blue-50/95 leading-relaxed pt-1">
+          Esta guía ha sido diseñada para facilitar tu acceso a los principales portales de empleo, agencias de colocación y empresas de inserción de Zaragoza. La constancia y la diversificación de canales son claves en tu búsqueda activa. Te recomendamos registrar tu perfil en estas plataformas y mantener tus datos y tu currículum siempre actualizados.
+        </p>
+      </div>
+    </section>
+
+    <!-- Barra de búsqueda y filtro por categoría -->
+    <section aria-label="Search and filter" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Buscador -->
+        <div class="relative flex-1">
+          <label for="search-input" class="sr-only" id="search-label">Buscar entidad o enlace</label>
+          <div class="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5 text-slate-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" />
+            </svg>
+          </div>
+          <input
+            id="search-input"
+            type="search"
+            class="w-full ps-10 pe-10 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition"
+            placeholder="Buscar empresa, agencia, ETT o consultora..."
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            class="hidden absolute inset-y-0 end-0 items-center pe-3 text-slate-400 hover:text-slate-700 cursor-pointer"
+            aria-label="Limpiar búsqueda"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Contador de resultados -->
+        <div id="results-count" class="text-xs sm:text-sm font-medium text-slate-600 shrink-0"></div>
+      </div>
+
+      <!-- Botones de filtro por categoría -->
+      <div id="category-filters" class="flex flex-wrap gap-2" role="group" aria-label="Category filters">
+        <button type="button" data-category="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-brand-900 text-white shadow-xs">
+          Todas
+        </button>
+        <button type="button" data-category="ett" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          ETTs
+        </button>
+        <button type="button" data-category="agencies" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Agencias de Colocación
+        </button>
+        <button type="button" data-category="companies" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Empresas
+        </button>
+        <button type="button" data-category="consultancies" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Consultoras
+        </button>
+      </div>
+    </section>
+
+    <!-- Contenedor dinámico de las 4 secciones -->
+    <div id="sections-container" class="space-y-8"></div>
+
+    <!-- Mensaje cuando no hay coincidencias -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+      <div class="mx-auto w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" />
+        </svg>
+      </div>
+      <p id="empty-title" class="text-base font-bold text-slate-800">No se encontraron recursos con ese filtro</p>
+      <p id="empty-subtitle" class="text-sm text-slate-500">Prueba con otro término de búsqueda o selecciona "Todas".</p>
+      <button id="reset-filters-btn" type="button" class="mt-2 inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold bg-brand-900 text-white hover:bg-brand-800 transition cursor-pointer">
+        Restablecer filtros
+      </button>
+    </div>
+
+    <!-- Consejos para optimizar la búsqueda de empleo -->
+    <section id="tips-section" aria-labelledby="tips-title" class="bg-white rounded-2xl border border-slate-200 border-s-4 border-s-brand-900 p-6 sm:p-7 shadow-xs">
+      <h2 id="tips-title" class="text-lg sm:text-xl font-extrabold text-brand-900 uppercase tracking-wide mb-4">
+        Consejos para optimizar tu búsqueda de empleo
+      </h2>
+      <ul id="tips-list" class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed"></ul>
+    </section>
+
+  </main>
+
+  <!-- Pie de página coherente -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+      <span id="footer-brand" class="font-medium text-slate-700">Guía de Empleo Zaragoza · Recursos y Enlaces</span>
+      <span id="footer-note">Zaragoza, Aragón</span>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Datos estructurados de las 4 secciones y todas las entidades/enlaces confirmados.
+     * Los textos descriptivos se traducen dinámicamente cuando el idioma cambia.
+     */
+    const GUIDE_DATA = [
+      {
+        id: 'ett',
+        num: '1',
+        categoryKey: 'ett',
+        titles: {
+          es: 'LISTADO DE ETT',
+          fr: 'LISTE DES ENTREPRISES DE TRAVAIL TEMPORAIRE (ETT)',
+          en: 'TEMPORARY EMPLOYMENT AGENCIES (ETT) LIST',
+          ar: 'قائمة وكالات التوظيف المؤقت (ETT)'
+        },
+        descriptions: {
+          es: 'Empresas de trabajo temporal y portales de selección activos en Zaragoza y su área metropolitana.',
+          fr: 'Agences d’intérim et plateformes de recrutement actives à Saragosse et dans sa zone métropolitaine.',
+          en: 'Temporary staffing agencies and recruitment platforms active in Zaragoza and its metropolitan area.',
+          ar: 'وكالات التوظيف المؤقت ومنصات التوظيف النشطة في سرقسطة ومنطقتها الحضرية.'
+        },
+        colEntity: {
+          es: 'Empresa de Trabajo Temporal (ETT)',
+          fr: 'Entreprise de Travail Temporaire (ETT)',
+          en: 'Temporary Employment Agency (ETT)',
+          ar: 'وكالة التوظيف المؤقت (ETT)'
+        },
+        colLink: {
+          es: 'Enlace Directo',
+          fr: 'Lien Direct',
+          en: 'Direct Link',
+          ar: 'الرابط المباشر'
+        },
+        items: [
+          {
+            name: 'ADECCO',
+            links: [{ url: 'https://www.adecco.es/ofertas-trabajo' }]
+          },
+          {
+            name: 'INFOJOBS',
+            links: [{ url: 'https://www.infojobs.net/' }]
+          },
+          {
+            name: 'ANANDA GESTION',
+            links: [{ url: 'https://www.ananda.es/' }]
+          },
+          {
+            name: 'GRUPO CRIT',
+            links: [{ url: 'https://www.grupo-crit.com/' }]
+          },
+          {
+            name: 'FLEXIPLAN (EULEN)',
+            links: [{ url: 'https://flexiplan.eulen.com/' }]
+          },
+          {
+            name: 'EUROFIRMS',
+            links: [{ url: 'https://www.eurofirms.com/es/es/' }]
+          },
+          {
+            name: 'FASTER',
+            links: [{
+              url: 'https://faster.es/',
+              label: {
+                es: 'Encuentra un empleo adaptado a tus necesidades | Faster - Empresa de trabajo temporal ETT',
+                fr: 'Trouvez un emploi adapté à vos besoins | Faster - Agence d’intérim ETT',
+                en: 'Find a job tailored to your needs | Faster - Temporary Employment Agency ETT',
+                ar: 'اعثر على وظيفة تناسب احتياجاتك | Faster - وكالة توظيف مؤقت ETT'
+              }
+            }]
+          },
+          {
+            name: 'G.I. GROUP',
+            links: [{ url: 'https://es.gigroup.com/' }]
+          },
+          {
+            name: 'IMAN TEMPORING',
+            links: [{
+              url: 'https://empleo.imancorp.es/jobs/sube-tu-curriculum',
+              label: {
+                es: 'IMAN | SUBE TU CURRÍCULUM',
+                fr: 'IMAN | TÉLÉCHARGEZ VOTRE CV',
+                en: 'IMAN | UPLOAD YOUR CV',
+                ar: 'IMAN | ارفع سيرتك الذاتية'
+              }
+            }]
+          },
+          {
+            name: 'ILUNION',
+            links: [{
+              url: 'https://www.ilunion.com/es/unete-al-equipo',
+              label: {
+                es: 'Trabaja con nosotros, únete al equipo ILUNION',
+                fr: 'Travaillez avec nous, rejoignez l’équipe ILUNION',
+                en: 'Work with us, join the ILUNION team',
+                ar: 'اعمل معنا، انضم إلى فريق ILUNION'
+              }
+            }]
+          },
+          {
+            name: 'LACOR EMPLEO',
+            links: [{
+              url: 'https://www.grupolacor.com/empleo/',
+              label: {
+                es: '¿Estás buscando empleo en Zaragoza? - Grupo LACOR',
+                fr: 'Vous cherchez un emploi à Saragosse ? - Grupo LACOR',
+                en: 'Looking for a job in Zaragoza? - Grupo LACOR',
+                ar: 'هل تبحث عن عمل في سرقسطة؟ - Grupo LACOR'
+              }
+            }]
+          },
+          {
+            name: 'MANPOWER',
+            links: [{ url: 'https://www.manpower.es/es/' }]
+          },
+          {
+            name: 'NORTEMPO',
+            links: [{ url: 'https://nortempo.com/' }]
+          },
+          {
+            name: 'GRUPO CONSTANT',
+            links: [{ url: 'https://grupoconstant.com/' }]
+          },
+          {
+            name: 'RANDSTAT',
+            links: [{ url: 'https://www.randstad.es/' }]
+          },
+          {
+            name: 'SERVITRECE',
+            links: [{
+              url: 'https://www.servitrece.com/env%C3%ADo-de-cv/',
+              label: {
+                es: 'Envío de CV - SERVITRECE Empresa de Trabajo Temporal',
+                fr: 'Envoi de CV - SERVITRECE Entreprise de Travail Temporaire',
+                en: 'CV Submission - SERVITRECE Temporary Employment Agency',
+                ar: 'إرسال السيرة الذاتية - SERVITRECE وكالة توظيف مؤقت'
+              }
+            }]
+          },
+          {
+            name: 'SYNERGIE',
+            links: [{ url: 'https://www.synergie.es/' }]
+          },
+          {
+            name: 'TEMPORING',
+            links: [{ url: 'https://www.grupotemporing.com/' }]
+          },
+          {
+            name: 'VERKER',
+            links: [{ url: 'https://verker.es/' }]
+          }
+        ]
+      },
+      {
+        id: 'agencies',
+        num: '2',
+        categoryKey: 'agencies',
+        titles: {
+          es: 'LISTADO AGENCIAS DE COLOCACIÓN',
+          fr: 'LISTE DES AGENCES DE PLACEMENT',
+          en: 'PLACEMENT AGENCIES LIST',
+          ar: 'قائمة وكالات التشغيل'
+        },
+        descriptions: {
+          es: 'Entidades que colaboran con los servicios públicos de empleo para mediar e intermediar en el mercado laboral local, muchas de ellas con atención especializada y social.',
+          fr: 'Entités collaborant avec les services publics de l’emploi pour assurer la médiation sur le marché du travail local, souvent avec un accompagnement spécialisé et social.',
+          en: 'Organizations collaborating with public employment services to mediate in the local labor market, many offering specialized and social support.',
+          ar: 'تتعاون هذه الجهات مع خدمات التوظيف العامة للوساطة والتوفيق في سوق العمل المحلي، ويقدم العديد منها دعماً متخصصاً واجتماعياً.'
+        },
+        colEntity: {
+          es: 'Entidad / Agencia',
+          fr: 'Entité / Agence',
+          en: 'Entity / Agency',
+          ar: 'الجهة / الوكالة'
+        },
+        colLink: {
+          es: 'Enlace Directo / Ofertas',
+          fr: 'Lien Direct / Offres',
+          en: 'Direct Link / Offers',
+          ar: 'الرابط المباشر / العروض'
+        },
+        items: [
+          {
+            name: 'ARQUISOCIAL',
+            links: [{
+              url: 'https://www.grupoarquisocial.es/envio-de-cv/',
+              label: {
+                es: 'Envío de CV | Grupo Arquisocial',
+                fr: 'Envoi de CV | Grupo Arquisocial',
+                en: 'CV Submission | Grupo Arquisocial',
+                ar: 'إرسال السيرة الذاتية | Grupo Arquisocial'
+              }
+            }]
+          },
+          {
+            name: 'CAMARA DE COMERCIO',
+            links: [
+              { url: 'https://www.camarazaragoza.com/productos/empleo/actividades-para-encontrar-un-empleo/agencia-de-colocacion/' },
+              { url: 'https://www.quieroempleo.com/Default.aspx' }
+            ]
+          },
+          {
+            name: 'CEOE',
+            links: [{ url: 'https://agenciacolocacion.ceoezaragoza.com/' }]
+          },
+          {
+            name: 'KAIROS',
+            links: [{ url: 'https://agenciacolocacion.es/' }]
+          },
+          {
+            name: 'INSERTA EMPLEO (DISCAPACIDAD)',
+            links: [{ url: 'https://www.insertaempleo.es/' }]
+          },
+          {
+            name: 'REY ARDID',
+            links: [{ url: 'https://www.reyardid.org/empleo/' }]
+          },
+          {
+            name: 'OZANAM',
+            links: [{ url: 'https://www.agenciacolocacion.org/' }]
+          },
+          {
+            name: 'CEPYME',
+            links: [{ url: 'https://agenciacolocacion.cepymearagon.es/' }]
+          },
+          {
+            name: 'FUNDACION ADECCO (DISCAPACIDAD)',
+            links: [{ url: 'https://fundacionadecco.org/' }]
+          },
+          {
+            name: 'EMPLEARAGON',
+            links: [{ url: 'https://emplearagon.org/' }]
+          },
+          {
+            name: 'FUNDACIÓN PIQUER',
+            links: [{ url: 'https://agenciadecolocacion.fundacionpiquer.es/' }]
+          },
+          {
+            name: 'SAN EZEQUIEL MORENO',
+            links: [{ url: 'https://fundacionsanezequiel.org/colocacion/' }]
+          },
+          {
+            name: 'SAN VALERO',
+            links: [{ url: 'https://www.sanvalero.es/formacion-y-empleo/agencia-colocacion-emplea2' }]
+          },
+          {
+            name: 'CARITAS',
+            links: [{ url: 'https://agencia.fundacioncaritaszgz.es/' }]
+          },
+          {
+            name: 'YMCA',
+            links: [{ url: 'https://agenciadecolocacion.ymca.es/' }]
+          },
+          {
+            name: 'GESTIONANDOTE',
+            links: [{ url: 'https://gestionandote.com/ofertas-empleo-en-zaragoza/50' }]
+          },
+          {
+            name: 'ZARAGOZA DINAMICA',
+            links: [{
+              url: 'https://web.zaragozadinamica.es/empleabilidad/orientacion/',
+              label: {
+                es: 'Orientación-Inserción - Zaragoza Dinámica',
+                fr: 'Orientation-Insertion - Zaragoza Dinámica',
+                en: 'Guidance-Integration - Zaragoza Dinámica',
+                ar: 'التوجيه والإدماج - Zaragoza Dinámica'
+              }
+            }]
+          },
+          {
+            name: 'ADUNARE',
+            links: [{ url: 'https://adunare.org/que-hacemos/empleo' }]
+          },
+          {
+            name: 'EL TRANVIA',
+            links: [{ url: 'https://ftranvia.org/agencia-de-colocacion/' }]
+          }
+        ]
+      },
+      {
+        id: 'companies',
+        num: '3',
+        categoryKey: 'companies',
+        titles: {
+          es: 'LISTADO EMPRESAS CON INSCRIPCIÓN WEB',
+          fr: 'LISTE DES ENTREPRISES AVEC INSCRIPTION EN LIGNE',
+          en: 'COMPANIES WITH DIRECT WEB APPLICATION LIST',
+          ar: 'قائمة الشركات ذات التقديم المباشر عبر الموقع'
+        },
+        descriptions: {
+          es: 'Grandes empleadores industriales, comerciales y logísticos con presencia destacada en Zaragoza y Aragón.',
+          fr: 'Grands employeurs industriels, commerciaux et logistiques fortement implantés à Saragosse et en Aragon.',
+          en: 'Major industrial, commercial, and logistics employers with a strong presence in Zaragoza and Aragon.',
+          ar: 'أبرز أصحاب العمل الصناعي والتجاري واللوجستي ذوو الحضور البارز في سرقسطة وأراغون.'
+        },
+        colEntity: {
+          es: 'Empresa',
+          fr: 'Entreprise',
+          en: 'Company',
+          ar: 'الشركة'
+        },
+        colLink: {
+          es: 'Sección "Trabaja con Nosotros" / Candidaturas',
+          fr: 'Rubrique « Rejoignez-nous » / Candidatures',
+          en: '"Work With Us" Section / Applications',
+          ar: 'قسم «اعمل معنا» / التقديمات'
+        },
+        items: [
+          {
+            name: 'MERCADONA',
+            links: [{ url: 'https://mercadona.avature.net/es_ES/Careers' }]
+          },
+          {
+            name: 'STELLANTIS',
+            links: [{ url: 'https://careers.stellantis.com/es/profile/join/' }]
+          },
+          {
+            name: 'VALL COMPANYS',
+            links: [{
+              url: 'https://vallcompanys.es/personas/trabaja-con-nosotros-2/',
+              label: {
+                es: 'Trabaja con nosotros - Vall companys',
+                fr: 'Travaillez avec nous - Vall companys',
+                en: 'Work with us - Vall companys',
+                ar: 'اعمل معنا - Vall companys'
+              }
+            }]
+          },
+          {
+            name: 'FCC',
+            links: [{ url: 'https://www.fcc.es/ver-ofertas-de-empleo' }]
+          },
+          {
+            name: 'BSH',
+            links: [{ url: 'https://jobs.bsh-group.de/index/es' }]
+          },
+          {
+            name: 'SAICA',
+            links: [{ url: 'https://www.saica.com/es/vacantes/' }]
+          },
+          {
+            name: 'SABECO ALCAMPO',
+            links: [{ url: 'https://alcampocorporativo.es/trabaja-con-nosotros/' }]
+          },
+          {
+            name: 'ESPRINET',
+            links: [{
+              url: 'https://career55.sapsf.eu/career?company=esprinetsp&lang=es_ES',
+              label: {
+                es: 'Puestos vacantes',
+                fr: 'Postes vacants',
+                en: 'Open positions',
+                ar: 'الوظائف الشاغرة'
+              }
+            }]
+          },
+          {
+            name: 'SCHINDLER',
+            links: [{ url: 'https://www.schindler.es/es/empleo.html' }]
+          },
+          {
+            name: 'FUKIJURA',
+            links: [{ url: 'https://www.fujikura-automotive.com/en/work-with-us.html' }]
+          },
+          {
+            name: 'RIVASAM',
+            links: [{
+              url: 'https://jorgesl.com/es/trabaja-en-gj',
+              label: {
+                es: 'Trabaja en GJ | Grupo Jorge',
+                fr: 'Travailler chez GJ | Grupo Jorge',
+                en: 'Work at GJ | Grupo Jorge',
+                ar: 'اعمل في GJ | Grupo Jorge'
+              }
+            }]
+          },
+          {
+            name: 'ADIDAS',
+            links: [{ url: 'https://www.adidas.es/ayuda/informacion-de-la-empresa/como-puedo-trabajar-o-hacer-practicas-en-adidas' }]
+          },
+          {
+            name: 'GRUPO TRANS SESE',
+            links: [{ url: 'https://gruposese.com/unete-al-equipo/' }]
+          },
+          {
+            name: 'NOVAPET GRUPO SAMCA',
+            links: [{ url: 'https://gruposamca.csod.com/ux/ats/careersite/6/home?c=gruposamca' }]
+          },
+          {
+            name: 'LECITRAILER',
+            links: [{ url: 'https://www.lecitrailer.es/es/portal-empleo' }]
+          },
+          {
+            name: 'CARRERAS GRUPO LOGISTICO',
+            links: [{ url: 'https://www.grupocarreras.com/envia-tu-curriculum/' }]
+          },
+          {
+            name: 'CALADERO SL.',
+            links: [{ url: 'https://www.profand-zaragoza.com/ofertas-de-trabajo' }]
+          },
+          {
+            name: 'CARNICAS CINCO VILLAS',
+            links: [{ url: 'https://empleo.vallcompanys.es/' }]
+          },
+          {
+            name: 'MARCOTRAN',
+            links: [{ url: 'https://www.marcotran.com/trabaja-con-nosotros' }]
+          },
+          {
+            name: 'HMY YUDICAR',
+            links: [{ url: 'https://www.hmy-group.com/es/careers/' }]
+          },
+          {
+            name: 'INDUSTRIE CARTARIE TRONCHETTI IBERICA',
+            links: [{ url: 'https://www.ictgroup.net/es/personas-y-carrera-profesional/candidatura' }]
+          },
+          {
+            name: 'BEBINTER SA',
+            links: [{ url: 'https://www.agoragrupo.com/trabaja-con-nosotros/' }]
+          },
+          {
+            name: 'PIKOLIN SA',
+            links: [{ url: 'https://www.pikolin.com/es/empleo' }]
+          },
+          {
+            name: 'LA ZARAGOZANA SL',
+            links: [{ url: 'https://empleo.ambar.com/' }]
+          },
+          {
+            name: 'CASEN RECORDATI',
+            links: [{
+              url: 'https://recordati.es/trabaja-con-nosotros/',
+              label: {
+                es: 'Trabaja con nosotros | Empleo en Recordati',
+                fr: 'Travaillez avec nous | Emploi chez Recordati',
+                en: 'Work with us | Careers at Recordati',
+                ar: 'اعمل معنا | التوظيف في Recordati'
+              }
+            }]
+          },
+          {
+            name: 'FAGOR',
+            links: [{ url: 'https://www.fagorederlan.com/es/ofertas-trabajo' }]
+          },
+          {
+            name: 'AGREDA AUTOMOVIL SA',
+            links: [{ url: 'https://www.agredasa.es/trabaja-con-nosotros/' }]
+          },
+          {
+            name: 'SALTOKI',
+            links: [{ url: 'https://www.saltoki.com/empleo' }]
+          },
+          {
+            name: 'LACASA',
+            links: [{
+              url: 'https://grupo.lacasa.es/trabaja-con-nosotros/',
+              label: {
+                es: 'Únete a nuestro equipo | Grupo Lacasa',
+                fr: 'Rejoignez notre équipe | Grupo Lacasa',
+                en: 'Join our team | Grupo Lacasa',
+                ar: 'انضم إلى فريقنا | Grupo Lacasa'
+              }
+            }]
+          },
+          {
+            name: 'EL CORTE INGLES',
+            links: [{ url: 'https://empleo.elcorteingles.es/search/?q&locationsearch&locale=es_ES' }]
+          },
+          {
+            name: 'ALCAMPO',
+            links: [{ url: 'https://alcampocorporativo.es/trabaja-con-nosotros/' }]
+          },
+          {
+            name: 'MC DONALDS',
+            links: [{ url: 'https://empleo.mcdonalds.es/' }]
+          },
+          {
+            name: 'BURGER KING',
+            links: [{ url: 'https://www.burgerking.es/work-with-us' }]
+          },
+          {
+            name: 'DIA',
+            links: [{ url: 'https://dia.epreselec.com/Ofertas/Ofertas.aspx' }]
+          },
+          {
+            name: 'CAFER',
+            links: [{ url: 'http://www.centraldecomprascafer.com/trabaja-con-nosotros/' }]
+          },
+          {
+            name: 'GRUPO EULEN',
+            links: [{ url: 'https://www.eulen.com/es/unete-a-nosotros/' }]
+          },
+          {
+            name: 'FERROVIAL',
+            links: [{ url: 'https://www.ferrovial.com/es-es/empleo/ofertas/' }]
+          },
+          {
+            name: 'VIPS',
+            links: [{ url: 'https://gentevips.es/trabajar-vips' }]
+          },
+          {
+            name: 'FNAC',
+            links: [{ url: 'https://trabajaconosotros.fnac.es/' }]
+          },
+          {
+            name: 'FRUTOS SECOS EL RINCON',
+            links: [{ url: 'https://www.fselrincon.com/trabaja-en-el-rincon/' }]
+          },
+          {
+            name: 'TERVALIS',
+            links: [{ url: 'https://empleo.tervalis.com/#ofertas-de-trabajo' }]
+          },
+          {
+            name: '365 OBRADOR',
+            links: [{
+              url: 'https://talent.365obrador.com/es/envia-tu-curriculum/',
+              label: {
+                es: 'Envia el teu currículum - Talent 365',
+                fr: 'Envoyez votre CV - Talent 365',
+                en: 'Send your CV - Talent 365',
+                ar: 'أرسل سيرتك الذاتية - Talent 365'
+              }
+            }]
+          },
+          {
+            name: 'VERDECORA',
+            links: [{ url: 'https://verdecora.es/contratacion/' }]
+          },
+          {
+            name: 'COSTCO',
+            links: [{
+              url: 'https://www.costco.es/empleo',
+              label: {
+                es: 'Trabaje con nosotros',
+                fr: 'Travaillez avec nous',
+                en: 'Work with us',
+                ar: 'اعمل معنا'
+              }
+            }]
+          },
+          {
+            name: 'PRIMARK',
+            links: [{
+              url: 'https://careers.primark.com/es',
+              label: {
+                es: 'Carreras y ofertas de empleo en Primark - Primark (ES)',
+                fr: 'Carrières et offres d’emploi chez Primark - Primark (ES)',
+                en: 'Careers and job offers at Primark - Primark (ES)',
+                ar: 'الوظائف وعروض العمل في Primark - Primark (ES)'
+              }
+            }]
+          }
+        ]
+      },
+      {
+        id: 'consultancies',
+        num: '4',
+        categoryKey: 'consultancies',
+        titles: {
+          es: 'CONSULTORAS DE EMPLEO',
+          fr: 'CABINETS DE RECRUTEMENT ET CONSEIL',
+          en: 'EMPLOYMENT CONSULTANCIES',
+          ar: 'استشارات التوظيف'
+        },
+        descriptions: {
+          es: 'Consultoras de selección y talento con procesos activos y oportunidades en Zaragoza y Aragón.',
+          fr: 'Cabinets de recrutement et de talents proposant des processus actifs et des opportunités à Saragosse et en Aragon.',
+          en: 'Recruitment and talent consultancies with active selection processes and opportunities in Zaragoza and Aragon.',
+          ar: 'جهات استشارية للتوظيف والمواهب ذات عمليات اختيار نشطة وفرص في سرقسطة وأراغون.'
+        },
+        colEntity: {
+          es: 'Consultora',
+          fr: 'Cabinet de conseil',
+          en: 'Consultancy',
+          ar: 'الجهة الاستشارية'
+        },
+        colLink: {
+          es: 'Portal de Ofertas de Empleo',
+          fr: 'Portail d’Offres d’Emploi',
+          en: 'Job Offers Portal',
+          ar: 'بوابة عروض العمل'
+        },
+        items: [
+          {
+            name: 'SERLOG 21',
+            links: [{ url: 'https://www.serlog21.com/ofertas-de-empleo/' }]
+          },
+          {
+            name: 'LEXIA CONSULTORES',
+            links: [{
+              url: 'https://empleo.lexiaconsultores.com/jobs',
+              label: {
+                es: 'Lexia Consultores',
+                fr: 'Lexia Consultores',
+                en: 'Lexia Consultores',
+                ar: 'Lexia Consultores'
+              }
+            }]
+          },
+          {
+            name: 'UNODETRES',
+            links: [{ url: 'https://www.unodetres.es/ofertas-empleo.html' }]
+          },
+          {
+            name: 'ROBERT WALLERS',
+            links: [{ url: 'https://www.robertwalters.es/ofertas-de-empleo.html?q=&location=aragon' }]
+          },
+          {
+            name: 'AVANSEL SELECCION',
+            links: [{ url: 'https://www.avanselseleccion.es/candidatos/' }]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * Textos de interfaz, filtros, consejos y pie de página en ES, FR, EN y AR.
+     */
+    const UI_TEXT = {
+      es: {
+        pageTitle: 'Guía de Recursos de Empleo en Zaragoza',
+        headerBadge: 'Zaragoza · Aragón',
+        heroTag: 'Acceso directo y actualizado',
+        heroSubtitle: 'Herramientas y accesos directos para la búsqueda activa de empleo',
+        introText: 'Esta guía ha sido diseñada para facilitar tu acceso a los principales portales de empleo, agencias de colocación y empresas de inserción de Zaragoza. La constancia y la diversificación de canales son claves en tu búsqueda activa. Te recomendamos registrar tu perfil en estas plataformas y mantener tus datos y tu currículum siempre actualizados.',
+        searchPlaceholder: 'Buscar empresa, agencia, ETT o consultora...',
+        clearSearchLabel: 'Limpiar búsqueda',
+        visitLink: 'Visitar',
+        categories: {
+          all: 'Todas',
+          ett: 'ETTs',
+          agencies: 'Agencias de Colocación',
+          companies: 'Empresas',
+          consultancies: 'Consultoras'
+        },
+        resultsCount: (shown, total) =>
+          shown === total
+            ? `Mostrando ${total} recursos disponibles`
+            : `Mostrando ${shown} de ${total} recursos`,
+        emptyTitle: 'No se encontraron recursos con ese filtro',
+        emptySubtitle: 'Prueba con otro término de búsqueda o selecciona "Todas".',
+        resetFilters: 'Restablecer filtros',
+        tipsTitle: 'Consejos para optimizar tu búsqueda de empleo',
+        tips: [
+          { strong: 'Adapta tu CV:', text: 'Personaliza el enfoque de tu currículum según el sector o la empresa a la que te postulas.' },
+          { strong: 'Mantén al día tus perfiles:', text: 'Dedica tiempo a actualizar tus datos semanales en las plataformas de ETTs y Agencias de Colocación.' },
+          { strong: 'Auto-candidatura:', text: 'No esperes solo a que publiquen vacantes. Muchas de las empresas del apartado 3 valoran el envío proactivo de tu currículum.' },
+          { strong: 'Servicios Públicos:', text: 'Recuerda mantener activa tu demanda de empleo en el INAEM (Instituto Aragonés de Empleo), que es el pilar de la intermediación pública en Aragón.' }
+        ],
+        footerBrand: 'Guía de Empleo Zaragoza · Recursos y Enlaces',
+        footerNote: 'Zaragoza, Aragón'
+      },
+      fr: {
+        pageTitle: 'Guide des Ressources pour l’Emploi à Saragosse',
+        headerBadge: 'Saragosse · Aragon',
+        heroTag: 'Accès direct et mis à jour',
+        heroSubtitle: 'Outils et accès directs pour la recherche active d’emploi',
+        introText: 'Ce guide a été conçu pour faciliter votre accès aux principaux portails d’emploi, agences de placement et entreprises d’insertion de Saragosse. La constance et la diversification des canaux sont essentielles dans votre recherche active. Nous vous recommandons d’enregistrer votre profil sur ces plateformes et de maintenir vos coordonnées et votre CV toujours à jour.',
+        searchPlaceholder: 'Rechercher une entreprise, agence, ETT ou cabinet...',
+        clearSearchLabel: 'Effacer la recherche',
+        visitLink: 'Accéder',
+        categories: {
+          all: 'Tout',
+          ett: 'ETT',
+          agencies: 'Agences de Placement',
+          companies: 'Entreprises',
+          consultancies: 'Cabinets'
+        },
+        resultsCount: (shown, total) =>
+          shown === total
+            ? `${total} ressources disponibles affichées`
+            : `${shown} sur ${total} ressources affichées`,
+        emptyTitle: 'Aucune ressource ne correspond à ce filtre',
+        emptySubtitle: 'Essayez un autre terme de recherche ou sélectionnez « Tout ».',
+        resetFilters: 'Réinitialiser les filtres',
+        tipsTitle: 'Conseils pour optimiser votre recherche d’emploi',
+        tips: [
+          { strong: 'Adaptez votre CV :', text: 'Personnalisez l’orientation de votre CV selon le secteur ou l’entreprise visée.' },
+          { strong: 'Tenez vos profils à jour :', text: 'Prenez le temps de mettre à jour vos informations chaque semaine sur les plateformes d’ETT et d’agences de placement.' },
+          { strong: 'Candidature spontanée :', text: 'N’attendez pas uniquement la publication d’offres. De nombreuses entreprises de la section 3 apprécient l’envoi proactif de votre CV.' },
+          { strong: 'Services publics :', text: 'Pensez à maintenir votre inscription active auprès de l’INAEM (Institut Aragonais de l’Emploi), pilier de l’intermédiation publique en Aragon.' }
+        ],
+        footerBrand: 'Guide de l’Emploi Saragosse · Ressources et Liens',
+        footerNote: 'Saragosse, Aragon'
+      },
+      en: {
+        pageTitle: 'Employment Resources Guide in Zaragoza',
+        headerBadge: 'Zaragoza · Aragon',
+        heroTag: 'Direct and updated access',
+        heroSubtitle: 'Tools and direct shortcuts for active job searching',
+        introText: 'This guide has been designed to make it easier for you to access the main job portals, placement agencies, and work integration companies in Zaragoza. Consistency and diversifying your channels are key in an active job search. We recommend registering your profile on these platforms and keeping your details and CV up to date.',
+        searchPlaceholder: 'Search company, agency, ETT, or consultancy...',
+        clearSearchLabel: 'Clear search',
+        visitLink: 'Open',
+        categories: {
+          all: 'All',
+          ett: 'ETTs',
+          agencies: 'Placement Agencies',
+          companies: 'Companies',
+          consultancies: 'Consultancies'
+        },
+        resultsCount: (shown, total) =>
+          shown === total
+            ? `Showing all ${total} available resources`
+            : `Showing ${shown} of ${total} resources`,
+        emptyTitle: 'No resources matched your filter',
+        emptySubtitle: 'Try another search term or select "All".',
+        resetFilters: 'Reset filters',
+        tipsTitle: 'Tips to optimize your job search',
+        tips: [
+          { strong: 'Tailor your CV:', text: 'Customize the focus of your CV according to the sector or company you are applying to.' },
+          { strong: 'Keep profiles up to date:', text: 'Set aside time each week to update your information on ETT and placement agency platforms.' },
+          { strong: 'Proactive application:', text: 'Don’t wait only for job postings. Many companies in section 3 value proactive CV submissions.' },
+          { strong: 'Public services:', text: 'Remember to keep your jobseeker registration active with INAEM (Aragon Employment Institute), the pillar of public labor mediation in Aragon.' }
+        ],
+        footerBrand: 'Zaragoza Employment Guide · Resources and Links',
+        footerNote: 'Zaragoza, Aragon'
+      },
+      ar: {
+        pageTitle: 'دليل موارد التوظيف في سرقسطة',
+        headerBadge: 'سرقسطة · أراغون',
+        heroTag: 'وصول مباشر ومحدّث',
+        heroSubtitle: 'أدوات وروابط مباشرة للبحث النشط عن عمل',
+        introText: 'تم تصميم هذا الدليل لتسهيل وصولك إلى أهم بوابات التوظيف ووكالات التشغيل وشركات الإدماج المهني في سرقسطة. يُعد الاستمرار وتنويع القنوات عنصرين أساسيين في بحثك النشط عن عمل. نوصي بتسجيل ملفك الشخصي في هذه المنصات وتحديث بياناتك وسيرتك الذاتية باستمرار.',
+        searchPlaceholder: 'ابحث عن شركة أو وكالة تشغيل أو وكالة مؤقتة أو استشارات...',
+        clearSearchLabel: 'مسح البحث',
+        visitLink: 'فتح',
+        categories: {
+          all: 'الكل',
+          ett: 'وكالات التوظيف المؤقت',
+          agencies: 'وكالات التشغيل',
+          companies: 'الشركات',
+          consultancies: 'استشارات التوظيف'
+        },
+        resultsCount: (shown, total) =>
+          shown === total
+            ? `عرض جميع الموارد المتاحة (${total})`
+            : `عرض ${shown} من أصل ${total} موارد`,
+        emptyTitle: 'لم يتم العثور على موارد مطابقة لهذا التصفية',
+        emptySubtitle: 'جرّب كلمة بحث أخرى أو اختر «الكل».',
+        resetFilters: 'إعادة ضبط عوامل التصفية',
+        tipsTitle: 'نصائح لتحسين بحثك عن عمل',
+        tips: [
+          { strong: 'خصص سيرتك الذاتية:', text: 'قم بتكييف تركيز سيرتك الذاتية وفق القطاع أو الشركة التي تتقدم إليها.' },
+          { strong: 'حدّث ملفاتك الشخصية باستمرار:', text: 'خصص وقتاً أسبوعياً لتحديث بياناتك في منصات وكالات التوظيف المؤقت ووكالات التشغيل.' },
+          { strong: 'التقديم التلقائي:', text: 'لا تنتظر فقط نشر الوظائف الشاغرة؛ فالكثير من الشركات في القسم 3 تقدر إرسال السيرة الذاتية بشكل استباقي.' },
+          { strong: 'الخدمات العامة:', text: 'تذكّر إبقاء طلب عملك نشطاً لدى INAEM (معهد أراغون للتوظيف)، فهو الركيزة الأساسية للوساطة العامة في أراغون.' }
+        ],
+        footerBrand: 'دليل التوظيف في سرقسطة · الموارد والروابط',
+        footerNote: 'سرقسطة، أراغون'
+      }
+    };
+
+    // Estado de la aplicación
+    let currentLang = 'es';
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    // Elementos del DOM
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const sectionsContainer = document.getElementById('sections-container');
+    const emptyState = document.getElementById('empty-state');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    const resultsCount = document.getElementById('results-count');
+
+    /**
+     * Escapa caracteres HTML para evitar inyección segura en cadenas dinámicas.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Calcula el total de entidades en el documento.
+     */
+    function getTotalItemsCount() {
+      return GUIDE_DATA.reduce((acc, sec) => acc + sec.items.length, 0);
+    }
+
+    /**
+     * Filtra los elementos según la categoría y la búsqueda actuales.
+     */
+    function getFilteredSections() {
+      const normalizedQuery = searchQuery.trim().toLowerCase();
+
+      return GUIDE_DATA
+        .filter((sec) => currentCategory === 'all' || sec.categoryKey === currentCategory)
+        .map((sec) => {
+          const filteredItems = sec.items.filter((item) => {
+            if (!normalizedQuery) return true;
+            const inName = item.name.toLowerCase().includes(normalizedQuery);
+            const inLinks = item.links.some((lnk) => {
+              const urlMatch = lnk.url.toLowerCase().includes(normalizedQuery);
+              const labelMatch = lnk.label
+                ? Object.values(lnk.label).some((txt) => txt.toLowerCase().includes(normalizedQuery))
+                : false;
+              return urlMatch || labelMatch;
+            });
+            return inName || inLinks;
+          });
+
+          return { ...sec, items: filteredItems };
+        })
+        .filter((sec) => sec.items.length > 0);
+    }
+
+    /**
+     * Renderiza las 4 secciones, las tablas/tarjetas y los consejos en el idioma activo.
+     */
+    function renderAll() {
+      const t = UI_TEXT[currentLang];
+      const isRtl = currentLang === 'ar';
+
+      // Actualizar atributos de idioma y dirección del documento
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+      document.title = t.pageTitle;
+
+      // Textos estáticos de cabecera, héroe, buscador, consejos y pie
+      document.getElementById('header-badge').textContent = t.headerBadge;
+      document.getElementById('main-title').textContent = t.pageTitle;
+      document.getElementById('hero-tag').textContent = t.heroTag;
+      document.getElementById('hero-heading').textContent = t.pageTitle;
+      document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+      document.getElementById('intro-text').textContent = t.introText;
+
+      searchInput.placeholder = t.searchPlaceholder;
+      searchInput.setAttribute('aria-label', t.searchPlaceholder);
+      clearSearchBtn.setAttribute('aria-label', t.clearSearchLabel);
+
+      document.getElementById('empty-title').textContent = t.emptyTitle;
+      document.getElementById('empty-subtitle').textContent = t.emptySubtitle;
+      document.getElementById('reset-filters-btn').textContent = t.resetFilters;
+
+      document.getElementById('tips-title').textContent = t.tipsTitle;
+      const tipsList = document.getElementById('tips-list');
+      tipsList.innerHTML = t.tips
+        .map(
+          (tip) => `
+          <li class="flex items-start gap-2.5">
+            <span class="mt-2 w-2 h-2 rounded-full bg-brand-700 shrink-0"></span>
+            <span><strong class="font-bold text-slate-900">${escapeHtml(tip.strong)}</strong> ${escapeHtml(tip.text)}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      document.getElementById('footer-brand').textContent = t.footerBrand;
+      document.getElementById('footer-note').textContent = t.footerNote;
+
+      // Actualizar botones de idioma activos
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.dataset.lang === currentLang;
+        btn.className = active
+          ? 'lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-brand-900 text-white shadow-xs'
+          : 'lang-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-700 hover:bg-white hover:text-slate-900';
+      });
+
+      // Actualizar botones de categoría activos
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const cat = btn.dataset.category;
+        btn.textContent = t.categories[cat];
+        const active = cat === currentCategory;
+        btn.className = active
+          ? 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-brand-900 text-white shadow-xs'
+          : 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+
+      // Mostrar/ocultar botón limpiar búsqueda
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      clearSearchBtn.classList.toggle('flex', searchQuery.length > 0);
+
+      // Filtrar y renderizar secciones
+      const filteredSections = getFilteredSections();
+      const shownCount = filteredSections.reduce((acc, sec) => acc + sec.items.length, 0);
+      const totalCount = getTotalItemsCount();
+      resultsCount.textContent = t.resultsCount(shownCount, totalCount);
+
+      if (filteredSections.length === 0) {
+        sectionsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      sectionsContainer.innerHTML = filteredSections
+        .map((sec) => {
+          const rowsHtml = sec.items
+            .map((item, idx) => {
+              const linksHtml = item.links
+                .map((lnk) => {
+                  const displayText = lnk.label ? lnk.label[currentLang] : lnk.url;
+                  const showSecondaryUrl = Boolean(lnk.label);
+                  return `
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-1 ${item.links.length > 1 ? 'border-b border-slate-100 last:border-b-0 pb-2 last:pb-1' : ''}">
+                      <div class="min-w-0">
+                        <a
+                          href="${escapeHtml(lnk.url)}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-block font-semibold text-brand-700 hover:text-brand-900 hover:underline break-all"
+                        >
+                          ${escapeHtml(displayText)}
+                        </a>
+                        ${
+                          showSecondaryUrl
+                            ? `<div class="text-xs text-slate-500 break-all mt-0.5" dir="ltr">${escapeHtml(lnk.url)}</div>`
+                            : ''
+                        }
+                      </div>
+                      <a
+                        href="${escapeHtml(lnk.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-50 text-brand-800 hover:bg-brand-100 border border-brand-200 transition shrink-0 self-start sm:self-center"
+                      >
+                        <span>${escapeHtml(t.visitLink)}</span>
+                        <svg class="w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                        </svg>
+                      </a>
+                    </div>
+                  `;
+                })
+                .join('');
+
+              return `
+                <tr class="${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} hover:bg-brand-50/40 transition-colors">
+                  <td class="py-3.5 px-4 sm:px-5 font-bold text-slate-900 align-top border-b border-slate-200 w-full sm:w-[36%]">
+                    ${escapeHtml(item.name)}
+                  </td>
+                  <td class="py-3.5 px-4 sm:px-5 align-top border-b border-slate-200 w-full sm:w-[64%]">
+                    ${linksHtml}
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          return `
+            <section id="section-${sec.id}" aria-labelledby="heading-${sec.id}" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden smooth-card">
+              <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 id="heading-${sec.id}" class="text-base sm:text-lg font-extrabold text-brand-900 tracking-wide">
+                    ${escapeHtml(sec.num)}. ${escapeHtml(sec.titles[currentLang])}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                    ${escapeHtml(sec.descriptions[currentLang])}
+                  </p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-900">
+                  ${sec.items.length}
+                </span>
+              </div>
+
+              <div class="table-wrap overflow-x-auto">
+                <table class="w-full text-start border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-brand-900 text-white text-xs uppercase tracking-wider">
+                      <th scope="col" class="py-3 px-4 sm:px-5 font-bold text-start">${escapeHtml(sec.colEntity[currentLang])}</th>
+                      <th scope="col" class="py-3 px-4 sm:px-5 font-bold text-start">${escapeHtml(sec.colLink[currentLang])}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rowsHtml}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+    }
+
+    // Eventos de selector de idioma
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        renderAll();
+      });
+    });
+
+    // Eventos de filtro por categoría
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.category;
+        renderAll();
+      });
+    });
+
+    // Evento de buscador
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
+    // Botón limpiar búsqueda
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      renderAll();
+      searchInput.focus();
+    });
+
+    // Botón restablecer filtros en estado vacío
+    resetFiltersBtn.addEventListener('click', () => {
+      currentCategory = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      renderAll();
+    });
+
+    // Renderizado inicial
+    renderAll();
+  </script>
+</body>
+</html>
